@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quadros Personalizados | Encontraaki</title>
+  <meta name="description" content="Crie quadros personalizados com nosso designer: tamanhos sob medida, qualidade premium e entrega rápida." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#222222;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --shadow:0 10px 30px rgba(16,24,40,.08);
+      --orange:#ff6600;
+      --orange-600:#e75a00;
+      --green:#28a745;
+      --green-600:#218838;
+      --focus:#1d4ed8;
+      --radius:14px;
+      --radius-sm:10px;
+      --container:1200px;
+    }
+    /* ===== Reset & base ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+    .container{width:92%;max-width:var(--container);margin-inline:auto}
+
+    /* ===== Utilities ===== */
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.2rem;border-radius:10px;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+    .btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-primary:hover{background:var(--green-600);transform:translateY(-1px)}
+    .btn-secondary{background:var(--orange);color:#fff}
+    .btn-secondary:hover{background:var(--orange-600);transform:translateY(-1px)}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--border);padding:.35rem .65rem;border-radius:999px;color:var(--muted);font-size:.85rem}
+
+    /* ===== Header / Nav ===== */
+    .header{position:sticky;top:0;inset-inline:0;background:#fff;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.05);transition:all .25s ease}
+    .header.is-scrolled{backdrop-filter:saturate(140%) blur(4px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.75rem;font-weight:800;color:var(--orange);font-size:1.25rem}
+    .nav-links{display:flex;gap:1.25rem}
+    .nav-links a{color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--orange)}
+    .cart-button{position:relative}
+    .cart-count{position:absolute;top:-8px;right:-10px;background:var(--orange);color:#fff;border-radius:999px;font-size:.7rem;line-height:1;padding:.25rem .4rem;min-width:18px;text-align:center}
+
+    /* ===== Hero (Parallax) ===== */
+    .hero{
+      position:relative;isolation:isolate;color:#0f172a;
+      background:
+        linear-gradient( to bottom, rgba(255,255,255,.85), rgba(255,255,255,.95) 40%, rgba(255,255,255,1) ),
+        url('https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      background-attachment:fixed;
+    }
+    @media (max-width:900px){ .hero{ background-attachment:scroll;} }
+    .hero-inner{padding:4rem 0 2rem;display:grid;gap:1.25rem;place-items:center;text-align:center}
+    .hero h1{font-weight:800;font-size:clamp(1.6rem,3.8vw,3rem);letter-spacing:-.02em}
+    .hero p{max-width:760px;color:#374151}
+    .hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:.5rem}
+
+    /* ===== Stats (Counters) ===== */
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.25rem}
+    .stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center}
+    .stat .num{font-size:1.5rem;font-weight:800}
+    .stat .label{font-size:.9rem;color:var(--muted)}
+    @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+    /* ===== Frame options ===== */
+    .frames{padding:1rem 0 2.5rem}
+    .cards{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+    @media(min-width:768px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(16,24,40,.12)}
+    .card-img{aspect-ratio:4/3;background:#f3f4f6;display:grid;place-items:center;color:#9ca3af;font-weight:700}
+    .card-body{padding:1rem}
+    .price{color:var(--orange);font-weight:800}
+
+    /* ===== Video ===== */
+    .video{padding:1.5rem 0 2.5rem}
+    .video .frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9}
+    .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    /* ===== Ready-made products ===== */
+    .ready{padding:1rem 0 2.75rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+    .product{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .product .media{aspect-ratio:4/3;background:#f3f4f6}
+    .product .content{padding:1rem;display:grid;gap:.35rem}
+    .product .actions{display:flex;gap:.5rem;align-items:center;margin-top:.5rem}
+    .qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+    .qty button{background:#fff;border:0;padding:.45rem .65rem;cursor:pointer}
+    .qty input{width:40px;text-align:center;border:0;padding:.45rem .25rem}
+
+    /* ===== Benefits ===== */
+    .benefits{background:#f9fafb;padding:2.5rem 0}
+    .benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .benefit{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.1rem;box-shadow:var(--shadow);display:flex;gap:.9rem;align-items:flex-start}
+    .benefit i{color:var(--green);font-size:1.5rem;margin-top:.15rem}
+    .benefit h4{margin:0}
+
+    /* ===== Testimonials & Feedback form ===== */
+    .testimonials{padding:2.5rem 0}
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:1rem}
+    .testi{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;box-shadow:var(--shadow)}
+    .stars{color:#f59e0b}
+    .feedback-form{margin-top:1.25rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);display:grid;gap:.75rem}
+    .feedback-form input,.feedback-form textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:.75rem;font:inherit}
+    .feedback-form button{justify-self:start}
+
+    /* ===== Footer ===== */
+    .footer{background:#0b1220;color:#e5e7eb;margin-top:2rem}
+    .footer .inner{display:grid;gap:1rem;padding:1.5rem 0}
+    .footer a{color:#93c5fd}
+    .copyright{border-top:1px solid rgba(255,255,255,.08);margin-top:1rem;padding-top:1rem;text-align:center;color:#9ca3af}
+
+    /* ===== Cart drawer ===== */
+    .cart-drawer{position:fixed;top:0;right:-420px;width:min(92vw,400px);height:100dvh;background:#fff;border-left:1px solid var(--border);box-shadow:-20px 0 45px rgba(0,0,0,.12);z-index:60;display:flex;flex-direction:column;transition:right .3s ease}
+    .cart-drawer.open{right:0}
+    .cart-header{padding:1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .cart-body{padding:1rem;overflow:auto;display:grid;gap:.75rem}
+    .cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.75rem;align-items:center;border:1px solid var(--border);border-radius:10px;padding:.5rem}
+    .cart-item .thumb{width:64px;height:64px;background:#f3f4f6;border-radius:8px;overflow:hidden}
+    .cart-footer{margin-top:auto;border-top:1px solid var(--border);padding:1rem;display:grid;gap:.6rem}
+    .subtotal{display:flex;align-items:center;justify-content:space-between;font-weight:800}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:55}
+    .overlay.show{opacity:1;pointer-events:auto}
+
+    /* ===== Toast (feedback) ===== */
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0b1220;color:#fff;padding:.8rem 1rem;border-radius:12px;box-shadow:var(--shadow);opacity:0;z-index:70;transition:opacity .25s,transform .25s}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ===== Back to top & WhatsApp FAB ===== */
+    .fab{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:45}
+    .fab a,.fab button{width:52px;height:52px;border-radius:999px;border:0;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer}
+    .fab .wa{background:var(--green);color:#fff}
+    .fab .top{background:#111827;color:#fff}
+
+    /* ===== Reveal (Intersection) ===== */
+    [data-reveal]{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+    [data-reveal].is-visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="header" role="banner">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Ir para início">
+        <span class="badge" aria-hidden="true"><i class="fa-regular fa-image"></i></span>
+        Encontraaki
+      </a>
+      <nav aria-label="Primária">
+        <div class="nav-links" role="menubar">
+          <a role="menuitem" href="#frames">Tamanhos</a>
+          <a role="menuitem" href="#video">Como Produzimos</a>
+          <a role="menuitem" href="#ready">Prontos</a>
+          <a role="menuitem" href="#benefits">Benefícios</a>
+          <a role="menuitem" href="#depoimentos">Depoimentos</a>
+        </div>
+      </nav>
+      <button class="btn btn-secondary cart-button" id="openCart" aria-haspopup="dialog" aria-controls="cartDrawer">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Carrinho</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Hero with Parallax ===== -->
+  <section id="home" class="hero">
+    <div class="container hero-inner" data-reveal>
+      <span class="badge"><i class="fa-solid fa-star"></i> Qualidade premium • Feito sob medida</span>
+      <h1>Crie seu quadro personalizado com facilidade e atendimento humano</h1>
+      <p>Você envia suas ideias, referências e fotos — nosso designer cuida do layout e você aprova antes de produzir. Entrega rápida e garantia de satisfação.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/5519999708373" target="_blank" rel="noopener" aria-label="Fale com nosso designer no WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i> Fale com nosso designer agora!
+        </a>
+        <a class="btn btn-secondary" href="#ready" aria-label="Ver quadros prontos">
+          Ver quadros prontos
+        </a>
+      </div>
+
+      <!-- Stats counters -->
+      <div class="stats" aria-label="Nossos números">
+        <div class="stat" data-counter data-target="850">
+          <div class="num">0</div>
+          <div class="label">Quadros vendidos</div>
+        </div>
+        <div class="stat" data-counter data-target="560">
+          <div class="num">0</div>
+          <div class="label">Clientes satisfeitos</div>
+        </div>
+        <div class="stat" data-counter data-target="4.9" data-decimals="1">
+          <div class="num">0</div>
+          <div class="label">Média de avaliações</div>
+        </div>
+        <div class="stat" data-counter data-target="120">
+          <div class="num">0</div>
+          <div class="label">Cidades atendidas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Frame options ===== -->
+  <section class="frames container" id="frames" aria-labelledby="frames-title">
+    <h2 id="frames-title" data-reveal>Tamanhos mais pedidos</h2>
+    <p class="muted" style="color:var(--muted)" data-reveal>Escolha um tamanho para começar. Você pode enviar suas referências e nós montamos tudo para você.</p>
+
+    <div class="cards">
+      <!-- Card 1 -->
+      <article class="card" data-reveal>
+        <div class="card-img" aria-hidden="true">20×60cm</div>
+        <div class="card-body">
+          <h3>Quadro 20×60cm</h3>
+          <p>Perfeito para corredores e espaços compactos. Visual alongado e elegante.</p>
+          <p class="price">R$ 99,90</p>
+          <a class="btn btn-primary" target="_blank" href="https://wa.me/555519999708373?text=Quero%20personalizar%20o%20quadro%2020x60cm">
+            Personalize com o designer!
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-reveal>
+        <div class="card-img" aria-hidden="true">30×70cm</div>
+        <div class="card-body">
+          <h3>Quadro 30×70cm</h3>
+          <p>Equilíbrio ideal entre presença e versatilidade para sala ou escritório.</p>
+          <p class="price">R$ 149,90</p>
+          <a class="btn btn-primary" target="_blank" href="https://wa.me/5519999708373?text=Quero%20personalizar%20o%20quadro%2030x70cm">
+            Personalize com o designer!
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-reveal>
+        <div class="card-img" aria-hidden="true">40×80cm</div>
+        <div class="card-body">
+          <h3>Quadro 40×80cm</h3>
+          <p>Destaque a parede com impacto visual e acabamento impecável.</p>
+          <p class="price">R$ 199,90</p>
+          <a class="btn btn-primary" target="_blank" href="https://wa.me/5519999708373?text=Quero%20personalizar%20o%20quadro%2040x80cm">
+            Personalize com o designer!
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Video ===== -->
+  <section class="video container" id="video" aria-labelledby="video-title">
+    <h2 id="video-title" data-reveal>Veja como produzimos seu quadro personalizado</h2>
+    <p style="color:var(--muted)" data-reveal>Você chama no WhatsApp, manda as ideias que tem, pode mandar imagens e produzimos tudo com carinho e qualidade.</p>
+    <div class="frame" data-reveal>
+      <iframe src="https://www.youtube.com/embed/IqVbXlXEeyA?si=qGX-QFNFOik_a0cL" title=" title="Processo de produção" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- ===== Ready-made products ===== -->
+  <section class="ready container" id="ready" aria-labelledby="ready-title">
+    <h2 id="ready-title" data-reveal>Quadros prontos para você</h2>
+    <div class="grid" role="list">
+      <!-- Product 1 -->
+      <article class="product" role="listitem" data-reveal data-product='{"id":"p1","name":"Quadro Floral","price":129.90,"img":"https://via.placeholder.com/600x450?text=Floral"}'>
+        <img class="media" src="https://via.placeholder.com/600x450?text=Floral" alt="Quadro Floral">
+        <div class="content">
+          <h3>Quadro Floral</h3>
+          <p style="color:var(--muted)">Beleza natural para sua sala.</p>
+          <strong class="price">R$ 129,90</strong>
+          <div class="actions">
+            <div class="qty" aria-label="Quantidade">
+              <button type="button" class="dec" aria-label="Diminuir">−</button>
+              <input type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade selecionada">
+              <button type="button" class="inc" aria-label="Aumentar">+</button>
+            </div>
+            <button class="btn btn-secondary add-to-cart"><i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 2 -->
+      <article class="product" role="listitem" data-reveal data-product='{"id":"p2","name":"Quadro Moderno","price":139.90,"img":"https://via.placeholder.com/600x450?text=Moderno"}'>
+        <img class="media" src="https://via.placeholder.com/600x450?text=Moderno" alt="Quadro Moderno">
+        <div class="content">
+          <h3>Quadro Moderno</h3>
+          <p style="color:var(--muted)">Estilo urbano para qualquer ambiente.</p>
+          <strong class="price">R$ 139,90</strong>
+          <div class="actions">
+            <div class="qty" aria-label="Quantidade">
+              <button type="button" class="dec" aria-label="Diminuir">−</button>
+              <input type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade selecionada">
+              <button type="button" class="inc" aria-label="Aumentar">+</button>
+            </div>
+            <button class="btn btn-secondary add-to-cart"><i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Product 3 -->
+      <article class="product" role="listitem" data-reveal data-product='{"id":"p3","name":"Quadro Abstrato","price":119.90,"img":"https://via.placeholder.com/600x450?text=Abstrato"}'>
+        <img class="media" src="https://via.placeholder.com/600x450?text=Abstrato" alt="Quadro Abstrato">
+        <div class="content">
+          <h3>Quadro Abstrato</h3>
+          <p style="color:var(--muted)">Minimalista, elegante e atemporal.</p>
+          <strong class="price">R$ 119,90</strong>
+          <div class="actions">
+            <div class="qty" aria-label="Quantidade">
+              <button type="button" class="dec" aria-label="Diminuir">−</button>
+              <input type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade selecionada">
+              <button type="button" class="inc" aria-label="Aumentar">+</button>
+            </div>
+            <button class="btn btn-secondary add-to-cart"><i class="fa-solid fa-cart-plus"></i> Adicionar ao carrinho</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Benefits ===== -->
+  <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+    <div class="container">
+      <h2 id="benefits-title" data-reveal>Por que escolher a Encontraaki?</h2>
+      <div class="benefit-grid">
+        <div class="benefit" data-reveal>
+          <i class="fa-solid fa-truck-fast"></i>
+          <div>
+            <h4>Entrega rápida</h4>
+            <p style="color:var(--muted)">Produção ágil e prazos cumpridos de verdade.</p>
+          </div>
+        </div>
+        <div class="benefit" data-reveal>
+          <i class="fa-solid fa-gem"></i>
+          <div>
+            <h4>Qualidade premium</h4>
+            <p style="color:var(--muted)">Materiais de alta durabilidade e acabamento perfeito.</p>
+          </div>
+        </div>
+        <div class="benefit" data-reveal>
+          <i class="fa-solid fa-headset"></i>
+          <div>
+            <h4>Atendimento personalizado</h4>
+            <p style="color:var(--muted)">Você fala com um designer (gente de verdade) e aprova o layout.</p>
+          </div>
+        </div>
+        <div class="benefit" data-reveal>
+          <i class="fa-solid fa-shield-heart"></i>
+          <div>
+            <h4>Garantia de satisfação</h4>
+            <p style="color:var(--muted)">Ajustes até você ficar 100% feliz com o resultado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials & Feedback ===== -->
+  <section class="testimonials container" id="depoimentos" aria-labelledby="depoimentos-title">
+    <h2 id="depoimentos-title" data-reveal>Depoimentos de quem já comprou</h2>
+    <div class="testi-grid" id="testiGrid">
+      <article class="testi" data-reveal>
+        <div class="stars" aria-label="Avaliação 5 de 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>“A qualidade surpreendeu! O designer Luis entendeu exatamente o que eu queria.”</p>
+        <small>— Ana M.</small>
+      </article>
+      <article class="testi" data-reveal>
+        <div class="stars" aria-label="Avaliação 5 de 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>“Chegou super rápido e embalado com cuidado. Recomendo!”</p>
+        <small>— Lucas R.</small>
+      </article>
+      <article class="testi" data-reveal>
+        <div class="stars" aria-label="Avaliação 4 de 5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+        <p>“Atendimento excelente, fizeram ajustes até ficar perfeito.”</p>
+        <small>— Bruna C.</small>
+      </article>
+    </div>
+
+    <!-- Feedback form -->
+    <form class="feedback-form" id="feedbackForm" aria-label="Enviar feedback">
+      <h3>Deixe seu feedback</h3>
+      <input type="text" id="fbName" name="name" placeholder="Seu nome" required>
+      <input type="number" id="fbStars" name="stars" placeholder="Nota (1 a 5)" min="1" max="5" required>
+      <textarea id="fbMessage" name="message" rows="4" placeholder="Escreva sua experiência" required></textarea>
+      <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Enviar</button>
+      <small style="color:var(--muted)">Seu depoimento aparece abaixo e fica salvo nesta sessão.</small>
+    </form>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container inner">
+      <div>
+        <h4>Fale com a gente</h4>
+        <p>WhatsApp: <a href="https://wa.me/5519999708373" target="_blank" rel="noopener">+55 19 99970-8373</a></p>
+        <p>Email: <a href="mailto:encontraaki@gmail.com">contato@encontraaki.com</a></p>
+      </div>
+      <div>
+        <h4>Endereço</h4>
+        <p>Campinas-SP</p>
+        <p>Atendimento: seg a sex, 9h às 18h</p>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <p><a href="#frames">Tamanhos</a> • <a href="#ready">Prontos</a> • <a href="#depoimentos">Depoimentos</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      <small>&copy; 2025 Encontraaki. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- ===== Cart Drawer ===== -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="cart-header">
+      <h3 id="cartTitle">Seu carrinho</h3>
+      <button class="btn" id="closeCart" aria-label="Fechar carrinho"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-body" id="cartBody" aria-live="polite"></div>
+    <div class="cart-footer">
+      <div class="subtotal"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+      <a class="btn btn-primary" href="https://wa.me/5581999999999?text=Quero%20finalizar%20meu%20pedido" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Finalizar no WhatsApp</a>
+      <small style="color:var(--muted)">Frete calculado no WhatsApp. Você pode alterar itens antes de enviar.</small>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Item adicionado ao carrinho</div>
+
+  <!-- ===== Floating Action Buttons ===== -->
+  <div class="fab" aria-live="polite">
+    <a class="wa" href="https://wa.me/5581999999999" target="_blank" rel="noopener" aria-label="Abrir WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <button class="top" id="toTop" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+
+  <script>
+    // ===== Helper: currency =====
+    const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+    // ===== Sticky header on scroll =====
+    const header = document.querySelector('.header');
+    const onScrollHeader = () => header.classList.toggle('is-scrolled', window.scrollY>8);
+    window.addEventListener('scroll', onScrollHeader); onScrollHeader();
+
+    // ===== Intersection reveal =====
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // ===== Counters =====
+    const counters = document.querySelectorAll('[data-counter]');
+    const counterIO = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting) return;
+        const el = entry.target; counterIO.unobserve(el);
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals||'0',10);
+        const numEl = el.querySelector('.num');
+        const dur = 1200; const start = performance.now();
+        const step = (t)=>{
+          const p = Math.min((t-start)/dur,1);
+          const val = (target * p);
+          numEl.textContent = val.toFixed(decimals);
+          if(p<1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    },{threshold:.4});
+    counters.forEach(c=>counterIO.observe(c));
+
+    // ===== Smooth scroll for internal links (enhanced) =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          e.preventDefault();
+          const el = document.querySelector(id);
+          if(el){
+            const y = el.getBoundingClientRect().top + window.scrollY - 70;
+            window.scrollTo({top:y,behavior:'smooth'});
+            el.setAttribute('tabindex','-1'); el.focus({preventScroll:true});
+            setTimeout(()=>el.removeAttribute('tabindex'),600);
+          }
+        }
+      });
+    });
+
+    // ===== Back to top =====
+    const toTop = document.getElementById('toTop');
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // ===== Qty controls =====
+    document.querySelectorAll('.product').forEach(p=>{
+      const dec = p.querySelector('.dec');
+      const inc = p.querySelector('.inc');
+      const input = p.querySelector('input[type="number"]');
+      dec.addEventListener('click',()=>{ input.value = Math.max(1, (+input.value||1)-1); });
+      inc.addEventListener('click',()=>{ input.value = (+input.value||1)+1; });
+    });
+
+    // ===== Cart state (localStorage) =====
+    const CART_KEY = 'encontraaki-cart-v1';
+    const cart = {
+      items: JSON.parse(localStorage.getItem(CART_KEY)||'[]'),
+      save(){ localStorage.setItem(CART_KEY, JSON.stringify(this.items)); updateCartUI(); },
+      add(item){
+        const existing = this.items.find(i=>i.id===item.id);
+        if(existing){ existing.qty += item.qty; }
+        else{ this.items.push(item); }
+        this.save(); showToast('Item adicionado ao carrinho');
+      },
+      remove(id){ this.items = this.items.filter(i=>i.id!==id); this.save(); },
+      update(id,qty){ const it = this.items.find(i=>i.id===id); if(it){ it.qty = Math.max(1,qty); this.save(); } },
+      subtotal(){ return this.items.reduce((s,i)=>s+i.price*i.qty,0); },
+      count(){ return this.items.reduce((n,i)=>n+i.qty,0); }
+    };
+
+    // ===== Cart UI =====
+    const drawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('overlay');
+    const cartBody = document.getElementById('cartBody');
+    const cartCount = document.getElementById('cartCount');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const openCartBtn = document.getElementById('openCart');
+    const closeCartBtn = document.getElementById('closeCart');
+
+    function openCart(){ drawer.classList.add('open'); overlay.classList.add('show'); overlay.setAttribute('aria-hidden','false'); drawer.focus(); }
+    function closeCart(){ drawer.classList.remove('open'); overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true'); }
+    openCartBtn.addEventListener('click',openCart);
+    closeCartBtn.addEventListener('click',closeCart);
+    overlay.addEventListener('click',closeCart);
+    window.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCart(); });
+
+    function updateCartUI(){
+      cartCount.textContent = cart.count();
+      cartSubtotal.textContent = brl(cart.subtotal());
+      cartBody.innerHTML = cart.items.length ? '' : '<p style="color:var(--muted)">Seu carrinho está vazio.</p>';
+      cart.items.forEach(i=>{
+        const row = document.createElement('div');
+        row.className='cart-item';
+        row.innerHTML = `
+          <div class="thumb"><img src="${i.img}" alt="${i.name}" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <strong>${i.name}</strong>
+            <div style="color:var(--muted);font-size:.9rem">${brl(i.price)} • <span>Qtd:</span> 
+              <button class="qdec" aria-label="Diminuir">−</button>
+              <input class="qval" type="number" min="1" value="${i.qty}" aria-label="Quantidade do item">
+              <button class="qinc" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+          <button class="btn remove" aria-label="Remover"><i class="fa-regular fa-trash-can"></i></button>`;
+        cartBody.appendChild(row);
+        row.querySelector('.remove').addEventListener('click',()=>cart.remove(i.id));
+        row.querySelector('.qdec').addEventListener('click',()=>cart.update(i.id, i.qty-1));
+        row.querySelector('.qinc').addEventListener('click',()=>cart.update(i.id, i.qty+1));
+        row.querySelector('.qval').addEventListener('input',e=>cart.update(i.id, parseInt(e.target.value||'1',10)));
+      });
+    }
+    updateCartUI();
+
+    // ===== Add to cart buttons =====
+    document.querySelectorAll('.product').forEach(card=>{
+      const data = JSON.parse(card.dataset.product);
+      const btn = card.querySelector('.add-to-cart');
+      btn.addEventListener('click',()=>{
+        const qty = parseInt(card.querySelector('input[type="number"]').value||'1',10);
+        cart.add({id:data.id,name:data.name,price:data.price,img:data.img,qty});
+        openCart();
+      });
+    });
+
+    // ===== Toast feedback =====
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toast.classList.remove('show'),2200);
+    }
+
+    // ===== Feedback form (append into testimonials) =====
+    const fbForm = document.getElementById('feedbackForm');
+    const fbName = document.getElementById('fbName');
+    const fbStars = document.getElementById('fbStars');
+    const fbMessage = document.getElementById('fbMessage');
+    const testiGrid = document.getElementById('testiGrid');
+
+    fbForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name = fbName.value.trim() || 'Cliente';
+      const stars = Math.min(5, Math.max(1, parseInt(fbStars.value,10) || 5));
+      const msg = fbMessage.value.trim();
+      if(!msg){ fbMessage.focus(); return; }
+
+      const card = document.createElement('article');
+      card.className='testi';
+      const starsHtml = Array.from({length:5},(_,i)=> i<stars ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>').join('');
+      card.innerHTML = `
+        <div class="stars" aria-label="Avaliação ${stars} de 5">${starsHtml}</div>
+        <p>“${msg.replace(/</g,'&lt;').replace(/>/g,'&gt;')}”</p>
+        <small>— ${name}</small>
+      `;
+      testiGrid.prepend(card);
+      fbForm.reset();
+      showToast('Obrigado pelo seu feedback!');
+    });
+
+    // ===== Accessibility: keep focus inside cart when open =====
+    drawer.addEventListener('keydown',(e)=>{
+      if(!drawer.classList.contains('open') || e.key!=='Tab') return;
+      const focusable = drawer.querySelectorAll('button,a,input');
+      const first = focusable[0], last = focusable[focusable.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    });
+  </script>
+</body>
+</html>
+
